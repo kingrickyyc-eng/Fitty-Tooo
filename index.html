@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fit Quest">
@@ -11,14 +11,14 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Fit Quest</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--panel2:#1d2a40;--muted:#aab7ca;--text:#f4f7fb;--green:#58d68d;--blue:#78a9ff;--line:#2c3b52}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a2b,var(--bg) 48%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));}
-main{max-width:680px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 10px}.brand{font-size:13px;letter-spacing:.18em;font-weight:900;color:var(--green)}.level{border:1px solid #42634f;color:#a7f0c1;background:#183528;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
-h1{font-size:30px;margin:8px 0 4px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);margin:5px 0}.hero,.card{background:rgba(21,31,49,.96);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0002}.hero{background:linear-gradient(135deg,#192a40,#142033)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:9px;background:#34445c;border-radius:20px;overflow:hidden;margin:16px 0 8px}.fill{height:100%;background:var(--green);width:0%;transition:width .2s}.muted{color:var(--muted);font-size:13px}.xp{font-weight:800}.pill{font-size:12px;font-weight:800;border-radius:999px;padding:6px 9px;background:#203d32;color:#a7f0c1;white-space:nowrap}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}nav button{background:#172338;border:1px solid var(--line);color:var(--muted);padding:11px 4px;border-radius:13px;font-size:12px;font-weight:700}nav button.active{background:#274b3a;color:#c5f8d7;border-color:#46795a}
-button,.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--green);color:#082015;font-weight:850;font-size:14px;cursor:pointer}button.secondary{background:#26364e;color:var(--text);border:1px solid var(--line)}button.small{padding:8px 10px;font-size:12px}
-input,select{width:100%;background:#0f1929;border:1px solid #35465e;border-radius:11px;padding:12px;color:var(--text);font:inherit;margin:5px 0 10px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#101b2b;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{display:block;font-size:22px;margin-top:5px}.mission{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.mission:last-child{border:0}.mission input{width:20px;height:20px;margin:0;accent-color:var(--green)}.exercise{padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block}.tag{color:var(--blue);font-size:12px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#8291a8;font-size:11px;padding:18px}
+:root{color-scheme:dark;--bg:#090909;--panel:#171717;--panel2:#222;--muted:#b3b3b3;--text:#f4f4f4;--red:#d63b3b;--red-light:#ff8585;--line:#393939}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#171717,var(--bg) 48%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));}
+main{max-width:680px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 10px}.brand{font-size:13px;letter-spacing:.18em;font-weight:900;color:var(--red-light)}.level{border:1px solid #713737;color:#ffc0c0;background:#321919;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+h1{font-size:30px;margin:8px 0 4px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);margin:5px 0}.hero,.card{background:rgba(23,23,23,.96);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0002}.hero{background:linear-gradient(135deg,#271919,#171717)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:9px;background:#414141;border-radius:20px;overflow:hidden;margin:16px 0 8px}.fill{height:100%;background:var(--red);width:0%;transition:width .2s}.muted{color:var(--muted);font-size:13px}.xp{font-weight:800}.pill{font-size:12px;font-weight:800;border-radius:999px;padding:6px 9px;background:#3a2020;color:#ffc0c0;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}nav button{background:#1b1b1b;border:1px solid var(--line);color:var(--muted);padding:11px 4px;border-radius:13px;font-size:12px;font-weight:700}nav button.active{background:#4b2222;color:#ffd2d2;border-color:#783b3b}
+button,.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--red);color:#fff;font-weight:850;font-size:14px;cursor:pointer}button.secondary{background:#292929;color:var(--text);border:1px solid var(--line)}button.small{padding:8px 10px;font-size:12px}
+input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px;padding:12px;color:var(--text);font:inherit;margin:5px 0 10px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#131313;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{display:block;font-size:22px;margin-top:5px}.mission{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.mission:last-child{border:0}.mission input{width:20px;height:20px;margin:0;accent-color:var(--red)}.exercise{padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block}.tag{color:var(--red-light);font-size:12px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#929292;font-size:11px;padding:18px}
 </style>
 </head>
 <body><main>
@@ -32,8 +32,8 @@ input,select{width:100%;background:#0f1929;border:1px solid #35465e;border-radiu
 <button class="active" data-tab="today">Today</button><button data-tab="workouts">Workouts</button><button data-tab="progress">Progress</button><button data-tab="achievements">Awards</button>
 </nav>
 <section id="today" class="tab">
- <div class="card"><div class="row"><div><div class="muted" id="dateLine"></div><h2 id="dayTitle">Today's mission</h2></div><span class="pill">+100 XP</span></div><p id="dayFocus"></p><div id="exerciseList"></div><button id="completeWorkout" style="width:100%;margin-top:14px">Complete workout · +100 XP</button></div>
- <div class="card"><h2>Daily check-in</h2>
+ <div class="card"><div class="row"><div><div class="muted" id="dateLine"></div><h2 id="dayTitle">Today's mission</h2></div><span class="pill">+100 XP</span></div><p id="dayFocus"></p><div id="exerciseList"></div><div class="mission"><div><strong>Workout complete</strong><div class="muted">Finish today’s mission · +100 XP</div></div><input type="checkbox" id="workoutDone" aria-label="Today's workout complete"></div></div>
+ <div class="card"><h2>Daily & nutrition goals</h2>
  <div class="mission"><div><strong>Protein target</strong><div class="muted">170 g · +50 XP</div></div><input type="checkbox" id="proteinDone" aria-label="Protein target complete"></div>
  <div class="mission"><div><strong>Calorie target</strong><div class="muted">About 2,900 kcal · +25 XP</div></div><input type="checkbox" id="calorieDone" aria-label="Calorie target complete"></div>
  <div class="mission"><div><strong>Hydration</strong><div class="muted">3–4 L · +25 XP</div></div><input type="checkbox" id="waterDone" aria-label="Hydration complete"></div>
@@ -81,7 +81,7 @@ function render(){
  $('levelBadge').textContent=l.i===5?'205 CLUB':'LEVEL '+(l.i+1);$('xpText').textContent=state.xp+' XP';$('nextLevel').textContent=l.i===5?'MAX LEVEL':(next-state.xp)+' XP to '+(l.i+2);$('xpBar').style.width=pct+'%';
  $('dateLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('dayTitle').textContent=plans[dayIndex][0];$('dayFocus').textContent=dayIndex===5?'Recovery day — keep it light.':dayIndex===6?'Rest day — recovery builds muscle.':'Complete today’s training mission.';
  $('exerciseList').innerHTML=plans[dayIndex].slice(1).map(x=>'<div class="exercise">'+x+'</div>').join('');
- $('weightStat').textContent=state.weight+' lb';$('proteinDone').checked=!!state.checks[todayKey+'-protein'];$('calorieDone').checked=!!state.checks[todayKey+'-calorie'];$('waterDone').checked=!!state.checks[todayKey+'-water'];$('sleepDone').checked=!!state.checks[todayKey+'-sleep'];
+ $('weightStat').textContent=state.weight+' lb';$('workoutDone').checked=!!state.workouts[todayKey];$('workoutDone').disabled=!!state.workouts[todayKey];$('proteinDone').checked=!!state.checks[todayKey+'-protein'];$('calorieDone').checked=!!state.checks[todayKey+'-calorie'];$('waterDone').checked=!!state.checks[todayKey+'-water'];$('sleepDone').checked=!!state.checks[todayKey+'-sleep'];
  $('logList').innerHTML=state.logs.slice(-12).reverse().map(x=>'<div class="exercise"><strong>'+esc(x.name)+'</strong><span class="muted">'+x.sets+' sets × '+x.reps+' reps · '+x.load+' lb</span></div>').join('');
  $('splitList').innerHTML=split.map(x=>'<div class="exercise">'+x+'</div>').join('');
  $('weightHistory').innerHTML=state.history.slice(-10).reverse().map(x=>'<div class="exercise"><strong>'+x.weight+' lb</strong><span class="muted">'+x.date+'</span></div>').join('');
@@ -90,7 +90,7 @@ function render(){
  $('awardList').innerHTML=awards.map(a=>'<div class="mission"><div><strong>'+a[0]+'</strong><div class="muted">'+a[2]+'</div></div><span class="pill">'+(a[1]?'UNLOCKED':'LOCKED')+'</span></div>').join('');
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('completeWorkout').onclick=()=>{if(state.workouts[todayKey])return alert('Today’s workout is already claimed.');state.workouts[todayKey]=true;addXP(100);save()};
+$('workoutDone').onchange=e=>{if(!e.target.checked||state.workouts[todayKey])return;state.workouts[todayKey]=true;addXP(100);save()};
 [['proteinDone','protein',50],['calorieDone','calorie',25],['waterDone','water',25],['sleepDone','sleep',25]].forEach(([id,key,xp])=>$(id).onchange=e=>{let k=todayKey+'-'+key;if(e.target.checked&&!state.checks[k]){state.checks[k]=true;addXP(xp)}else if(!e.target.checked&&state.checks[k]){delete state.checks[k];state.xp=Math.max(0,state.xp-xp)}save()});
 $('logExercise').onclick=()=>{let name=$('exerciseName').value.trim();if(!name)return alert('Enter an exercise name.');state.logs.push({name,sets:+$('sets').value||1,reps:+$('reps').value||1,load:+$('load').value||0,date:todayKey});addXP(10);$('exerciseName').value='';save()};
 $('saveWeight').onclick=()=>{let w=+$('weightInput').value;if(!w||w<1)return alert('Enter a valid weight.');state.weight=Math.round(w*10)/10;state.history.push({weight:state.weight,date:todayKey});$('weightInput').value='';save()};
