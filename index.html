@@ -20,6 +20,7 @@ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}nav b
 button,.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--red);color:#fff;font-weight:850;font-size:14px;cursor:pointer}button.secondary{background:#292929;color:var(--text);border:1px solid var(--line)}button.small{padding:8px 10px;font-size:12px}
 input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px;padding:12px;color:var(--text);font:inherit;margin:5px 0 10px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#131313;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{display:block;font-size:22px;margin-top:5px}.mission{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.mission:last-child{border:0}.mission input{width:20px;height:20px;margin:0;accent-color:var(--red)}.exercise{padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block}.tag{color:var(--red-light);font-size:12px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#929292;font-size:11px;padding:18px}
 </style>
+<style>.quest{display:flex;align-items:center;gap:12px;padding:12px 0;margin:0;color:var(--text);font-size:14px;font-weight:400;border-bottom:1px solid var(--line);cursor:pointer}.quest:last-child{border:0}.quest input{flex:0 0 20px;width:20px;height:20px;margin:0;padding:0;border:0;background:transparent;accent-color:var(--red)}.quest input:checked+span{color:var(--muted);text-decoration:line-through}</style>
 </head>
 <body><main>
 <header class="top"><div class="brand">FIT QUEST</div><div class="level" id="levelBadge">LEVEL 1</div></header>
@@ -58,7 +59,7 @@ input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px
 </main>
 <script>
 const KEY='fitquest-v1';
-const blank=()=>({xp:0,weight:185,history:[],logs:[],checks:{},workouts:{},awards:{},lastDay:''});
+const blank=()=>({xp:0,weight:185,history:[],logs:[],checks:{},workouts:{},quests:{},awards:{},lastDay:''});
 let state;try{state=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){state=blank()}
 const plans=[
 ['Legs + Abs','Goblet squat · 3×12','Dumbbell Romanian deadlift · 3×12','Reverse lunge · 2×10 each leg','Standing calf raise · 3×20','Plank · 3×30 sec','Reverse crunch · 2×15'],
@@ -80,7 +81,7 @@ function render(){
  let l=level(),next=l.thresholds[l.i+1]??5000,base=l.thresholds[l.i],pct=l.i===5?100:Math.max(0,Math.min(100,(state.xp-base)/(next-base)*100));
  $('levelBadge').textContent=l.i===5?'205 CLUB':'LEVEL '+(l.i+1);$('xpText').textContent=state.xp+' XP';$('nextLevel').textContent=l.i===5?'MAX LEVEL':(next-state.xp)+' XP to '+(l.i+2);$('xpBar').style.width=pct+'%';
  $('dateLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('dayTitle').textContent=plans[dayIndex][0];$('dayFocus').textContent=dayIndex===5?'Recovery day — keep it light.':dayIndex===6?'Rest day — recovery builds muscle.':'Complete today’s training mission.';
- $('exerciseList').innerHTML=plans[dayIndex].slice(1).map(x=>'<div class="exercise">'+x+'</div>').join('');
+ $('exerciseList').innerHTML=plans[dayIndex].slice(1).map((x,i)=>'<label class="quest"><input type="checkbox" data-quest-index="'+i+'"'+((state.quests[todayKey]||[])[i]?' checked':'')+'><span>'+esc(x)+'</span></label>').join('');
  $('weightStat').textContent=state.weight+' lb';$('workoutDone').checked=!!state.workouts[todayKey];$('workoutDone').disabled=!!state.workouts[todayKey];$('proteinDone').checked=!!state.checks[todayKey+'-protein'];$('calorieDone').checked=!!state.checks[todayKey+'-calorie'];$('waterDone').checked=!!state.checks[todayKey+'-water'];$('sleepDone').checked=!!state.checks[todayKey+'-sleep'];
  $('logList').innerHTML=state.logs.slice(-12).reverse().map(x=>'<div class="exercise"><strong>'+esc(x.name)+'</strong><span class="muted">'+x.sets+' sets × '+x.reps+' reps · '+x.load+' lb</span></div>').join('');
  $('splitList').innerHTML=split.map(x=>'<div class="exercise">'+x+'</div>').join('');
@@ -90,6 +91,7 @@ function render(){
  $('awardList').innerHTML=awards.map(a=>'<div class="mission"><div><strong>'+a[0]+'</strong><div class="muted">'+a[2]+'</div></div><span class="pill">'+(a[1]?'UNLOCKED':'LOCKED')+'</span></div>').join('');
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('exerciseList').onchange=e=>{let i=Number(e.target.dataset.questIndex);if(e.target.type!=='checkbox'||!Number.isInteger(i)||i<0||i>=plans[dayIndex].length-1)return;let checks=state.quests[todayKey]||(state.quests[todayKey]=[]);checks[i]=e.target.checked;save()};
 $('workoutDone').onchange=e=>{if(!e.target.checked||state.workouts[todayKey])return;state.workouts[todayKey]=true;addXP(100);save()};
 [['proteinDone','protein',50],['calorieDone','calorie',25],['waterDone','water',25],['sleepDone','sleep',25]].forEach(([id,key,xp])=>$(id).onchange=e=>{let k=todayKey+'-'+key;if(e.target.checked&&!state.checks[k]){state.checks[k]=true;addXP(xp)}else if(!e.target.checked&&state.checks[k]){delete state.checks[k];state.xp=Math.max(0,state.xp-xp)}save()});
 $('logExercise').onclick=()=>{let name=$('exerciseName').value.trim();if(!name)return alert('Enter an exercise name.');state.logs.push({name,sets:+$('sets').value||1,reps:+$('reps').value||1,load:+$('load').value||0,date:todayKey});addXP(10);$('exerciseName').value='';save()};
