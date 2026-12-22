@@ -33,12 +33,13 @@ input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px
 <button class="active" data-tab="today">Today</button><button data-tab="workouts">Workouts</button><button data-tab="progress">Progress</button><button data-tab="achievements">Awards</button>
 </nav>
 <section id="today" class="tab">
- <div class="card"><div class="row"><div><div class="muted" id="dateLine"></div><h2 id="dayTitle">Today's mission</h2></div><span class="pill">+100 XP</span></div><p id="dayFocus"></p><div id="exerciseList"></div><div class="mission"><div><strong>Workout complete</strong><div class="muted">Finish today’s mission · +100 XP</div></div><input type="checkbox" id="workoutDone" aria-label="Today's workout complete"></div></div>
+ <div class="card"><div class="row"><div><div class="muted" id="dateLine"></div><h2 id="dayTitle">Today's mission</h2></div><span class="pill">+100 XP</span></div><p id="dayFocus"></p><div id="exerciseList"></div><button id="completeWorkout" style="width:100%;margin-top:14px">Complete workout · +100 XP</button><p class="notice" id="workoutSubmitStatus" aria-live="polite"></p></div>
  <div class="card"><h2>Daily & nutrition goals</h2>
  <div class="mission"><div><strong>Protein target</strong><div class="muted">170 g · +50 XP</div></div><input type="checkbox" id="proteinDone" aria-label="Protein target complete"></div>
  <div class="mission"><div><strong>Calorie target</strong><div class="muted">About 2,900 kcal · +25 XP</div></div><input type="checkbox" id="calorieDone" aria-label="Calorie target complete"></div>
  <div class="mission"><div><strong>Hydration</strong><div class="muted">3–4 L · +25 XP</div></div><input type="checkbox" id="waterDone" aria-label="Hydration complete"></div>
  <div class="mission"><div><strong>Sleep & recovery</strong><div class="muted">7–9 hours · +25 XP</div></div><input type="checkbox" id="sleepDone" aria-label="Sleep complete"></div>
+ <button id="submitGoals" style="width:100%;margin-top:14px">Submit daily nutrition</button><p class="notice" id="goalsSubmitStatus" aria-live="polite"></p>
  </div>
  <div class="card"><h2>Quick stats</h2><div class="grid"><div class="stat"><span class="muted">Current weight</span><strong id="weightStat">185 lb</strong></div><div class="stat"><span class="muted">Goal weight</span><strong>205 lb</strong></div></div></div>
 </section>
@@ -59,7 +60,7 @@ input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px
 </main>
 <script>
 const KEY='fitquest-v1';
-const blank=()=>({xp:0,weight:185,history:[],logs:[],checks:{},workouts:{},quests:{},awards:{},lastDay:''});
+const blank=()=>({xp:0,weight:185,history:[],logs:[],checks:{},workouts:{},quests:{},submissions:{workouts:{},goals:{}},awards:{},lastDay:''});
 let state;try{state=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){state=blank()}
 const plans=[
 ['Legs + Abs','Goblet squat · 3×12','Dumbbell Romanian deadlift · 3×12','Reverse lunge · 2×10 each leg','Standing calf raise · 3×20','Plank · 3×30 sec','Reverse crunch · 2×15'],
@@ -74,6 +75,7 @@ const split=['Monday · Legs + Abs','Tuesday · Back + Biceps','Wednesday · Che
 const $=id=>document.getElementById(id);
 const dayIndex=(new Date().getDay()+6)%7;
 const todayKey=new Date().toISOString().slice(0,10);
+const goalKeys=['protein','calorie','water','sleep'];
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 function addXP(n){state.xp+=n}
 function level(){let thresholds=[0,500,1000,2000,3500,5000],names=['The Comeback','Level 2','Level 3','Level 4','Level 5','205 Club'];let i=0;for(let j=0;j<thresholds.length;j++)if(state.xp>=thresholds[j])i=j;return {i,thresholds,names}}
@@ -82,7 +84,10 @@ function render(){
  $('levelBadge').textContent=l.i===5?'205 CLUB':'LEVEL '+(l.i+1);$('xpText').textContent=state.xp+' XP';$('nextLevel').textContent=l.i===5?'MAX LEVEL':(next-state.xp)+' XP to '+(l.i+2);$('xpBar').style.width=pct+'%';
  $('dateLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('dayTitle').textContent=plans[dayIndex][0];$('dayFocus').textContent=dayIndex===5?'Recovery day — keep it light.':dayIndex===6?'Rest day — recovery builds muscle.':'Complete today’s training mission.';
  $('exerciseList').innerHTML=plans[dayIndex].slice(1).map((x,i)=>'<label class="quest"><input type="checkbox" data-quest-index="'+i+'"'+((state.quests[todayKey]||[])[i]?' checked':'')+'><span>'+esc(x)+'</span></label>').join('');
- $('weightStat').textContent=state.weight+' lb';$('workoutDone').checked=!!state.workouts[todayKey];$('workoutDone').disabled=!!state.workouts[todayKey];$('proteinDone').checked=!!state.checks[todayKey+'-protein'];$('calorieDone').checked=!!state.checks[todayKey+'-calorie'];$('waterDone').checked=!!state.checks[todayKey+'-water'];$('sleepDone').checked=!!state.checks[todayKey+'-sleep'];
+ let quests=state.quests[todayKey]||[],goals=goalKeys.map(key=>!!state.checks[todayKey+'-'+key]),workoutSubmission=state.submissions.workouts[todayKey],goalSubmission=state.submissions.goals[todayKey];
+ let workoutSubmitted=Array.isArray(workoutSubmission)&&JSON.stringify(workoutSubmission)===JSON.stringify(quests),goalsSubmitted=Array.isArray(goalSubmission)&&JSON.stringify(goalSubmission)===JSON.stringify(goals);
+ $('weightStat').textContent=state.weight+' lb';$('completeWorkout').textContent=!state.workouts[todayKey]?'Complete workout · +100 XP':workoutSubmitted?'Update workout submission':'Submit workout updates';$('workoutSubmitStatus').textContent=workoutSubmitted?'Workout submitted for today. You can still edit it.':state.workouts[todayKey]?'Workout changes are ready to submit.':'Check off your workout tasks, then complete to submit.';
+ $('proteinDone').checked=!!state.checks[todayKey+'-protein'];$('calorieDone').checked=!!state.checks[todayKey+'-calorie'];$('waterDone').checked=!!state.checks[todayKey+'-water'];$('sleepDone').checked=!!state.checks[todayKey+'-sleep'];$('submitGoals').textContent=goalsSubmitted?'Update nutrition submission':'Submit daily nutrition';$('goalsSubmitStatus').textContent=goalsSubmitted?'Nutrition submitted for today. You can still edit it.':Array.isArray(goalSubmission)?'Nutrition changes are ready to submit.':'Check off your nutrition goals, then submit.';
  $('logList').innerHTML=state.logs.slice(-12).reverse().map(x=>'<div class="exercise"><strong>'+esc(x.name)+'</strong><span class="muted">'+x.sets+' sets × '+x.reps+' reps · '+x.load+' lb</span></div>').join('');
  $('splitList').innerHTML=split.map(x=>'<div class="exercise">'+x+'</div>').join('');
  $('weightHistory').innerHTML=state.history.slice(-10).reverse().map(x=>'<div class="exercise"><strong>'+x.weight+' lb</strong><span class="muted">'+x.date+'</span></div>').join('');
@@ -92,7 +97,8 @@ function render(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('exerciseList').onchange=e=>{let i=Number(e.target.dataset.questIndex);if(e.target.type!=='checkbox'||!Number.isInteger(i)||i<0||i>=plans[dayIndex].length-1)return;let checks=state.quests[todayKey]||(state.quests[todayKey]=[]);checks[i]=e.target.checked;save()};
-$('workoutDone').onchange=e=>{if(!e.target.checked||state.workouts[todayKey])return;state.workouts[todayKey]=true;addXP(100);save()};
+$('completeWorkout').onclick=()=>{if(!state.workouts[todayKey]){state.workouts[todayKey]=true;addXP(100)}state.submissions.workouts[todayKey]=[...(state.quests[todayKey]||[])];save()};
+$('submitGoals').onclick=()=>{state.submissions.goals[todayKey]=goalKeys.map(key=>!!state.checks[todayKey+'-'+key]);save()};
 [['proteinDone','protein',50],['calorieDone','calorie',25],['waterDone','water',25],['sleepDone','sleep',25]].forEach(([id,key,xp])=>$(id).onchange=e=>{let k=todayKey+'-'+key;if(e.target.checked&&!state.checks[k]){state.checks[k]=true;addXP(xp)}else if(!e.target.checked&&state.checks[k]){delete state.checks[k];state.xp=Math.max(0,state.xp-xp)}save()});
 $('logExercise').onclick=()=>{let name=$('exerciseName').value.trim();if(!name)return alert('Enter an exercise name.');state.logs.push({name,sets:+$('sets').value||1,reps:+$('reps').value||1,load:+$('load').value||0,date:todayKey});addXP(10);$('exerciseName').value='';save()};
 $('saveWeight').onclick=()=>{let w=+$('weightInput').value;if(!w||w<1)return alert('Enter a valid weight.');state.weight=Math.round(w*10)/10;state.history.push({weight:state.weight,date:todayKey});$('weightInput').value='';save()};
