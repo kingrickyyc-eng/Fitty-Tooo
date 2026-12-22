@@ -21,6 +21,13 @@ button,.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--red);
 input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px;padding:12px;color:var(--text);font:inherit;margin:5px 0 10px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#131313;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{display:block;font-size:22px;margin-top:5px}.mission{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.mission:last-child{border:0}.mission input{width:20px;height:20px;margin:0;accent-color:var(--red)}.exercise{padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block}.tag{color:var(--red-light);font-size:12px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#929292;font-size:11px;padding:18px}
 </style>
 <style>.quest{display:flex;align-items:center;gap:12px;padding:12px 0;margin:0;color:var(--text);font-size:14px;font-weight:400;border-bottom:1px solid var(--line);cursor:pointer}.quest:last-child{border:0}.quest input{flex:0 0 20px;width:20px;height:20px;margin:0;padding:0;border:0;background:transparent;accent-color:var(--red)}.quest input:checked+span{color:var(--muted);text-decoration:line-through}</style>
+<style>
+nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}nav button{padding:10px 2px;font-size:11px}
+.history-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.history-filters label{margin:0}
+.history-legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 14px}.history-legend span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--red)}.legend-dot.nutrition{background:var(--red-light)}
+.history-chart-row{padding:12px 0;border-bottom:1px solid var(--line)}.history-chart-date{font-size:13px;font-weight:800;margin-bottom:8px}.history-bar-row{display:grid;grid-template-columns:74px minmax(0,1fr) 40px;align-items:center;gap:8px;margin:7px 0}.history-bar-label,.history-bar-count{font-size:11px;color:var(--muted)}.history-bar-count{text-align:right}.history-bar-track{height:9px;background:#383838;border-radius:20px;overflow:hidden}.history-bar-fill{height:100%;background:var(--red);border-radius:20px}.history-bar-fill.nutrition{background:var(--red-light)}
+.history-entry{border-bottom:1px solid var(--line)}.history-entry summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;cursor:pointer;font-weight:800}.history-entry summary span:last-child{color:var(--muted);font-size:11px;text-align:right}.history-items{padding:0 0 10px}.history-task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:7px 0;font-size:13px}.history-task.done>span:first-child{color:var(--red-light)}.history-task-status{font-size:11px;color:var(--muted)}.history-empty{color:var(--muted);font-size:13px}
+</style>
 </head>
 <body><main>
 <header class="top"><div class="brand">FIT QUEST</div><div class="level" id="levelBadge">LEVEL 1</div></header>
@@ -30,7 +37,7 @@ input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px
  <div class="row"><span class="xp" id="xpText">0 XP</span><span class="muted" id="nextLevel">500 XP to Level 2</span></div>
 </section>
 <nav>
-<button class="active" data-tab="today">Today</button><button data-tab="workouts">Workouts</button><button data-tab="progress">Progress</button><button data-tab="achievements">Awards</button>
+<button class="active" data-tab="today">Today</button><button data-tab="workouts">Workouts</button><button data-tab="progress">Progress</button><button data-tab="achievements">Awards</button><button data-tab="history">History</button>
 </nav>
 <section id="today" class="tab">
  <div class="card"><div class="row"><div><div class="muted" id="dateLine"></div><h2 id="dayTitle">Today's mission</h2></div><span class="pill">+100 XP</span></div><p id="dayFocus"></p><div id="exerciseList"></div><button id="completeWorkout" style="width:100%;margin-top:14px">Complete workout · +100 XP</button><p class="notice" id="workoutSubmitStatus" aria-live="polite"></p></div>
@@ -56,6 +63,16 @@ input,select{width:100%;background:#111;border:1px solid #444;border-radius:11px
  <div class="card"><h2>Campaign targets</h2><div class="grid"><div class="stat"><span class="muted">Start</span><strong>185 lb</strong></div><div class="stat"><span class="muted">Goal</span><strong>205 lb</strong></div></div><p class="notice">A gradual gain of roughly 0.25–0.5 lb per week is a reasonable starting pace. Adjust calories based on your 2–3 week weight trend.</p></div>
 </section>
 <section id="achievements" class="tab hidden"><div class="card"><h2>Achievements</h2><div id="awardList"></div></div></section>
+<section id="history" class="tab hidden">
+ <div class="card"><h2>History & trends</h2><p>Review saved workout tasks and nutrition goals by day.</p><div class="history-filters">
+  <label>Period<select id="historyPeriod"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select></label>
+  <label>Category<select id="historyCategory"><option value="all">All activity</option><option value="workout">Workouts</option><option value="nutrition">Nutrition goals</option></select></label>
+  <label>Search tasks<input id="historySearch" type="search" placeholder="Search a task"></label>
+  <label>Status<select id="historyStatus"><option value="all">All tasks</option><option value="done">Completed</option><option value="open">Not completed</option></select></label>
+ </div></div>
+ <div class="card"><h2>Daily completion chart</h2><p class="notice">Bars show completed tasks out of tracked tasks for each day.</p><div class="history-legend"><span><i class="legend-dot"></i>Workout</span><span><i class="legend-dot nutrition"></i>Nutrition goals</span></div><div id="historyChart"></div></div>
+ <div class="card"><h2>Daily results</h2><div id="historyList"></div></div>
+</section>
 <div class="foot">Your progress is saved on this device. Keep your form clean, recover well, and stop if you feel pain.</div>
 </main>
 <script>
@@ -94,15 +111,59 @@ function render(){
  let count=state.history.length,completed=Object.keys(state.workouts).filter(k=>state.workouts[k]).length;
  let awards=[['First Rep',state.logs.length>0,'Log your first exercise'],['Protein Machine',Object.keys(state.checks).filter(k=>k.endsWith('-protein')&&state.checks[k]).length>=7,'Hit protein 7 times'],['Consistency King',completed>=5,'Complete 5 workout days'],['190 Club',state.weight>=190,'Reach 190 lb'],['200 Club',state.weight>=200,'Reach 200 lb'],['205 Legend',state.weight>=205,'Reach 205 lb']];
  $('awardList').innerHTML=awards.map(a=>'<div class="mission"><div><strong>'+a[0]+'</strong><div class="muted">'+a[2]+'</div></div><span class="pill">'+(a[1]?'UNLOCKED':'LOCKED')+'</span></div>').join('');
+ renderHistory();
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function owns(object,key){return Object.prototype.hasOwnProperty.call(object,key)}
+function historyDates(){
+ let dates=new Set([...Object.keys(state.quests),...Object.keys(state.workouts),...Object.keys(state.submissions.workouts),...Object.keys(state.submissions.goals)]);
+ Object.keys(state.checks).forEach(key=>{let date=key.slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(date))dates.add(date)});
+ return [...dates].filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)).sort().reverse();
+}
+function tasksForDate(date){
+ let tasks=[],workoutTracked=owns(state.quests,date)||owns(state.workouts,date)||owns(state.submissions.workouts,date);
+ if(workoutTracked){
+  let weekday=new Date(date+'T00:00:00Z').getUTCDay(),plan=plans[(weekday+6)%7].slice(1);
+  let progress=Array.isArray(state.quests[date])?state.quests[date]:state.submissions.workouts[date];
+  plan.forEach((label,i)=>tasks.push({category:'workout',label,done:Array.isArray(progress)&&!!progress[i]}));
+ }
+ let goalsTracked=owns(state.submissions.goals,date)||goalKeys.some(key=>owns(state.checks,date+'-'+key));
+ if(goalsTracked){
+  let labels=['Protein target','Calorie target','Hydration','Sleep & recovery'],submission=state.submissions.goals[date];
+  goalKeys.forEach((key,i)=>{let checkKey=date+'-'+key,done=owns(state.checks,checkKey)?!!state.checks[checkKey]:Array.isArray(submission)&&!!submission[i];tasks.push({category:'nutrition',label:labels[i],done})});
+ }
+ return tasks;
+}
+function formatHistoryDate(date){let [year,month,day]=date.split('-').map(Number);return new Date(year,month-1,day).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+function renderHistory(){
+ let period=$('historyPeriod').value,category=$('historyCategory').value,dates=historyDates();
+ if(period!=='all'){let cutoff=new Date();cutoff.setUTCHours(0,0,0,0);cutoff.setUTCDate(cutoff.getUTCDate()-Number(period)+1);let cutoffKey=cutoff.toISOString().slice(0,10);dates=dates.filter(date=>date>=cutoffKey)}
+ let days=dates.map(date=>({date,tasks:tasksForDate(date)})).filter(day=>day.tasks.some(task=>category==='all'||task.category===category));
+ $('historyChart').innerHTML=days.length?days.map(day=>{
+  let categories=category==='all'?['workout','nutrition']:[category];
+  let bars=categories.map(type=>{let tasks=day.tasks.filter(task=>task.category===type);if(!tasks.length)return '';let done=tasks.filter(task=>task.done).length,pct=Math.round(done/tasks.length*100),label=type==='workout'?'Workout':'Nutrition';
+   return '<div class="history-bar-row"><span class="history-bar-label">'+label+'</span><div class="history-bar-track" role="img" aria-label="'+label+': '+done+' of '+tasks.length+' completed"><div class="history-bar-fill '+type+'" style="width:'+pct+'%"></div></div><span class="history-bar-count">'+done+'/'+tasks.length+'</span></div>';
+  }).join('');
+  return '<div class="history-chart-row"><div class="history-chart-date">'+formatHistoryDate(day.date)+'</div>'+bars+'</div>';
+ }).join(''):'<p class="history-empty">No workout or nutrition activity saved for this period yet.</p>';
+ let query=$('historySearch').value.trim().toLowerCase(),status=$('historyStatus').value;
+ let entries=days.map(day=>{
+  let tasks=day.tasks.filter(task=>(category==='all'||task.category===category)&&(!query||task.label.toLowerCase().includes(query))&&(status==='all'||(status==='done'&&task.done)||(status==='open'&&!task.done)));
+  if(!tasks.length)return '';
+  let summaries=['workout','nutrition'].map(type=>{let all=day.tasks.filter(task=>task.category===type);return all.length?(type==='workout'?'Workout ':'Nutrition ')+all.filter(task=>task.done).length+'/'+all.length:''}).filter(Boolean).join(' · ');
+  let rows=tasks.map(task=>'<div class="history-task '+(task.done?'done':'')+'"><span>'+(task.done?'✓':'○')+'</span><span>'+esc(task.label)+'</span><span class="history-task-status">'+(task.done?'Done':'Not done')+'</span></div>').join('');
+  return '<details class="history-entry"><summary><span>'+formatHistoryDate(day.date)+'</span><span>'+summaries+'</span></summary><div class="history-items">'+rows+'</div></details>';
+ }).join('');
+ $('historyList').innerHTML=entries||'<p class="history-empty">No tasks match these filters.</p>';
+}
 $('exerciseList').onchange=e=>{let i=Number(e.target.dataset.questIndex);if(e.target.type!=='checkbox'||!Number.isInteger(i)||i<0||i>=plans[dayIndex].length-1)return;let checks=state.quests[todayKey]||(state.quests[todayKey]=[]);checks[i]=e.target.checked;save()};
 $('completeWorkout').onclick=()=>{if(!state.workouts[todayKey]){state.workouts[todayKey]=true;addXP(100)}state.submissions.workouts[todayKey]=[...(state.quests[todayKey]||[])];save()};
 $('submitGoals').onclick=()=>{state.submissions.goals[todayKey]=goalKeys.map(key=>!!state.checks[todayKey+'-'+key]);save()};
-[['proteinDone','protein',50],['calorieDone','calorie',25],['waterDone','water',25],['sleepDone','sleep',25]].forEach(([id,key,xp])=>$(id).onchange=e=>{let k=todayKey+'-'+key;if(e.target.checked&&!state.checks[k]){state.checks[k]=true;addXP(xp)}else if(!e.target.checked&&state.checks[k]){delete state.checks[k];state.xp=Math.max(0,state.xp-xp)}save()});
+[['proteinDone','protein',50],['calorieDone','calorie',25],['waterDone','water',25],['sleepDone','sleep',25]].forEach(([id,key,xp])=>$(id).onchange=e=>{let k=todayKey+'-'+key;if(e.target.checked&&!state.checks[k]){state.checks[k]=true;addXP(xp)}else if(!e.target.checked&&state.checks[k]){state.checks[k]=false;state.xp=Math.max(0,state.xp-xp)}save()});
 $('logExercise').onclick=()=>{let name=$('exerciseName').value.trim();if(!name)return alert('Enter an exercise name.');state.logs.push({name,sets:+$('sets').value||1,reps:+$('reps').value||1,load:+$('load').value||0,date:todayKey});addXP(10);$('exerciseName').value='';save()};
 $('saveWeight').onclick=()=>{let w=+$('weightInput').value;if(!w||w<1)return alert('Enter a valid weight.');state.weight=Math.round(w*10)/10;state.history.push({weight:state.weight,date:todayKey});$('weightInput').value='';save()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+$('historyPeriod').onchange=renderHistory;$('historyCategory').onchange=renderHistory;$('historySearch').oninput=renderHistory;$('historyStatus').onchange=renderHistory;
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
 </script>
